@@ -1,9 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_URL      = 'https://oiqiivwtdihnldrupywp.supabase.co';
+// Les variables VITE_ sont injectées au build par Vite (voir .env.local en dev, variables Vercel/Netlify en prod)
+const SUPABASE_URL      = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-// ⚠️  Remplace cette valeur par ta clé ANON complète.
-// Dashboard Supabase → Project Settings → API → "anon public"
-const SUPABASE_ANON_KEY = 'REMPLACE_PAR_TA_CLÉ_ANON_COMPLÈTE';
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  console.error('[AEECK] Variables Supabase manquantes. Vérifie VITE_SUPABASE_URL et VITE_SUPABASE_ANON_KEY.');
+}
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const supabase = createClient(SUPABASE_URL ?? '', SUPABASE_ANON_KEY ?? '');

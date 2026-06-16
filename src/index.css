@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════════
+   CHARTE GRAPHIQUE AEECK — Variables CSS globales
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --aeeck-yellow:    #F4E24A;
+  --aeeck-blue:      #2A52BE;
+  --aeeck-green:     #38A344;
+  --aeeck-brown:     #6E4720;
+  --aeeck-dark-bg:   #121214;
+  --aeeck-dark-card: #1A1A1E;
+  --ring-brand:      0 0 0 3px rgba(56, 163, 68, 0.30);
+  --ring-brand-blue: 0 0 0 3px rgba(42, 82, 190, 0.28);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-gray-50 text-gray-900 antialiased transition-colors duration-200;
+  }
+
+  .dark body,
+  html.dark {
+    background-color: var(--aeeck-dark-bg);
+    @apply text-gray-100;
+  }
+
+  ::selection {
+    background-color: rgba(56, 163, 68, 0.25);
+    color: inherit;
+  }
+
+  /* Scrollbar AEECK */
+  ::-webkit-scrollbar              { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track        { @apply bg-gray-100 dark:bg-gray-800; }
+  ::-webkit-scrollbar-thumb        { background-color: #74d080; border-radius: 9999px; }
+  .dark ::-webkit-scrollbar-thumb  { background-color: #2c8637; }
+}
+
+@layer components {
+
+  /* ── Boutons ──────────────────────────────────────────────────── */
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-emerald-600 text-white font-semibold text-sm
+           hover:bg-emerald-700 active:scale-95
+           transition-all duration-150 shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-blue {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-blue-500 text-white font-semibold text-sm
+           hover:bg-blue-600 active:scale-95
+           transition-all duration-150 shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-gold-500 text-white font-semibold text-sm
+           hover:bg-gold-600 active:scale-95
+           transition-all duration-150 shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           border-2 border-emerald-600 text-emerald-700 font-semibold text-sm
+           hover:bg-emerald-50 active:scale-95
+           dark:border-emerald-500 dark:text-emerald-400 dark:hover:bg-emerald-900/30
+           transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-red-600 text-white font-semibold text-sm
+           hover:bg-red-700 active:scale-95
+           transition-all duration-150 shadow-sm
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ── Cards ────────────────────────────────────────────────────── */
+
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-sm
+           border border-gray-100 dark:border-gray-700 p-5
+           transition-colors duration-200;
+  }
+
+  .card-brand {
+    @apply bg-white dark:bg-gray-800 rounded-2xl
+           border border-emerald-200 dark:border-emerald-900/40 p-5
+           shadow-aeeck transition-colors duration-200;
+  }
+
+  .card-blue {
+    @apply bg-white dark:bg-gray-800 rounded-2xl
+           border border-blue-200 dark:border-blue-900/40 p-5
+           shadow-aeeck-blue transition-colors duration-200;
+  }
+
+  /* ── Inputs ───────────────────────────────────────────────────── */
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl border bg-white text-sm
+           dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100
+           dark:placeholder-gray-400
+           border-gray-200 text-gray-900 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400
+           dark:focus:ring-emerald-500 dark:focus:border-emerald-500
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+  }
+
+  .section-title {
+    @apply text-lg font-bold text-gray-900 dark:text-gray-100 mb-4;
+  }
+
+  /* ── Surface de page ──────────────────────────────────────────── */
+
+  .page-bg {
+    @apply bg-gray-50 dark:bg-gray-950 min-h-screen transition-colors duration-200;
+  }
+
+  /* ── Divider ──────────────────────────────────────────────────── */
+
+  .divider {
+    @apply border-t border-gray-100 dark:border-gray-700/60 my-4;
+  }
+}
